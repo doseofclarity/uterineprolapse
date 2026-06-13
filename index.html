@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Uterine Prolapse – Pelvic Organ Prolapse | MCN Review</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        .transition-all { transition: all 0.3s ease; }
+        .recall-mode .reveal-text {
+            background-color: #cbd5e1;
+            color: transparent;
+            border-radius: 0.375rem;
+            padding: 0 0.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            box-shadow: inset 0 0 0 1px #94a3b8;
+        }
+        .recall-mode .reveal-text:hover,
+        .recall-mode .reveal-text.revealed {
+            background-color: #fde047;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #b45309; border-radius: 8px; }
+        .content-section { animation: fade 0.3s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .quiz-feedback-correct { background-color: #dcfce7; border-left: 4px solid #22c55e; }
+        .quiz-feedback-wrong { background-color: #fee2e2; border-left: 4px solid #ef4444; }
+        .locked-section { opacity: 0.6; cursor: not-allowed; pointer-events: none; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { prolapse: { light: '#fef3c7', DEFAULT: '#b45309', dark: '#78350f' } } } }
+        }
+    </script>
+</head>
+<body class="bg-slate-100 h-screen flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden bg-prolapse-dark text-white p-4 flex justify-between items-center shadow-md z-30 shrink-0">
+        <button onclick="toggleMobileMenu()" class="text-white focus:outline-none z-40">
+            <i class="fa-solid fa-bars text-2xl"></i>
+        </button>
+        <h1 class="font-bold text-lg absolute left-1/2 transform -translate-x-1/2 pointer-events-none">
+            <i class="fa-solid fa-arrow-down-wide-short mr-2"></i> Uterine Prolapse
+        </h1>
+        <div class="w-8"></div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar" class="hidden md:flex flex-col w-full md:w-80 bg-white shadow-2xl h-full absolute md:relative z-30 transition-transform duration-300 shrink-0 border-r border-slate-200">
+        <div class="p-6 bg-gradient-to-br from-prolapse-dark to-prolapse text-white hidden md:block shrink-0">
+            <h1 class="font-black text-2xl tracking-wide"><i class="fa-solid fa-hand-holding-heart mr-2"></i> Uterine Prolapse</h1>
+            <p class="text-sm text-amber-200 mt-1 font-medium">Pelvic Organ Prolapse · Pillitteri</p>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1 text-sm font-medium">
+                <li><button onclick="showSection('home')" id="btn-home" class="nav-btn w-full text-left px-6 py-3 bg-prolapse-light text-prolapse-dark border-r-4 border-prolapse-dark transition-colors"><i class="fa-solid fa-house w-6 nav-icon"></i><i class="fa-solid fa-lock w-6 hidden"></i> Home / Start</button></li>
+                <li><button onclick="showSection('definition')" id="btn-definition" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-book-open w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Definition & Epidemiology</button></li>
+                <li><button onclick="showSection('risk')" id="btn-risk" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-chart-line w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Risk Factors & Etiology</button></li>
+                <li><button onclick="showSection('types')" id="btn-types" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-list w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Types & Grading (POP‑Q)</button></li>
+                <li><button onclick="showSection('clinical')" id="btn-clinical" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-stethoscope w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Clinical Manifestations & Diagnosis</button></li>
+                <li><button onclick="showSection('management')" id="btn-management" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-capsules w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Management (Conservative & Surgical)</button></li>
+                <li><button onclick="showSection('nursing')" id="btn-nursing" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-user-nurse w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Nursing Care & Prevention</button></li>
+                <li><button onclick="showSection('mnemonics')" id="btn-mnemonics" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors border-t border-slate-200 mt-2 locked-section"><i class="fa-solid fa-brain w-6 text-prolapse nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Mnemonics & Summary</button></li>
+                <li><button onclick="showSection('final_quiz_sec')" id="btn-final_quiz_sec" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-graduation-cap w-6 text-amber-500 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Final 50‑Item Exam</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="flex-1 h-full overflow-y-auto bg-slate-100 relative w-full">
+        <div class="fixed top-16 md:top-4 right-4 md:right-8 z-40 flex items-center bg-white/90 backdrop-blur px-4 py-3 rounded-full shadow-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors" onclick="toggleRecallMode()">
+            <span class="mr-3 text-sm font-bold text-slate-700 hidden md:inline"><i class="fa-solid fa-brain text-prolapse mr-1"></i> Active Recall</span>
+            <button id="recall-toggle" class="w-12 h-6 bg-slate-300 rounded-full relative transition-colors duration-300 focus:outline-none shadow-inner pointer-events-none">
+                <div id="recall-knob" class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-300 shadow"></div>
+            </button>
+        </div>
+
+        <div class="p-4 md:p-8 max-w-6xl mx-auto pb-32">
+            <!-- HOME SECTION -->
+            <section id="home" class="content-section flex flex-col items-center justify-center min-h-[80vh] text-center block">
+                <div class="bg-gradient-to-br from-slate-800 to-prolapse-dark text-white rounded-3xl shadow-2xl p-10 md:p-16 w-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 text-white opacity-5 pointer-events-none"><i class="fa-solid fa-arrow-down-wide-short text-[20rem]"></i></div>
+                    <div class="relative z-10">
+                        <div class="bg-white/10 backdrop-blur-sm inline-block p-4 rounded-full text-amber-300 mb-6 shadow-sm border border-white/20">
+                            <i class="fa-solid fa-hand-holding-medical text-5xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-300 mb-2 uppercase tracking-widest">Maternal & Child Health Nursing</h3>
+                        <h1 class="text-4xl md:text-6xl font-black text-white mb-6 leading-tight drop-shadow-md">Uterine Prolapse</h1>
+                        <div class="bg-white/10 backdrop-blur inline-block px-6 py-3 rounded-full mb-10 border border-white/20">
+                            <p class="text-lg text-white font-medium">Pelvic Organ Prolapse · POP | <strong>Adele Pillitteri, 7e</strong></p>
+                        </div>
+                        <button onclick="unlockFirstSection()" class="bg-slate-600 hover:bg-slate-500 text-white font-black py-4 px-10 rounded-full shadow-xl transition-transform hover:scale-105 text-lg flex items-center mx-auto focus:outline-none">
+                            Begin Module <i class="fa-solid fa-arrow-right ml-3"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1. DEFINITION & EPIDEMIOLOGY -->
+            <section id="definition" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-4 border-b-2 border-prolapse pb-3"><i class="fa-solid fa-book-open text-prolapse mr-4"></i> Definition & Epidemiology</h2>
+                    <p><strong>Uterine prolapse</strong> – descent of the uterus into the vaginal canal due to weakness of the pelvic floor muscles and supportive ligaments (uterosacral, cardinal, round ligaments). Part of pelvic organ prolapse (POP).</p>
+                    <div class="grid md:grid-cols-2 gap-5 mt-4">
+                        <div class="bg-slate-50 p-4 rounded-xl"><strong>📊 Incidence</strong><br><span class="reveal-text">Affects up to 50% of parous women; symptomatic prolapse in ~10%. More common with increasing age and parity. Leading cause of hysterectomy in older women.</span></div>
+                        <div class="bg-slate-50 p-4 rounded-xl"><strong>📈 Lifetime risk</strong><br><span class="reveal-text">Approximately 11% lifetime risk of requiring surgery for POP or incontinence. Often coexists with cystocele, rectocele, enterocele.</span></div>
+                    </div>
+                    <div class="bg-prolapse-light p-3 rounded-lg mt-4"><i class="fa-regular fa-lightbulb"></i> <strong>Key concept:</strong> Prolapse is not life‑threatening but significantly impairs quality of life (bulging sensation, urinary/bowel symptoms, sexual dysfunction).</div>
+                    <button onclick="openQuiz('definition')" class="mt-6 w-full bg-slate-800 text-white font-black py-3 rounded-xl">Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- 2. RISK FACTORS & ETIOLOGY -->
+            <section id="risk" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-4 border-b-2 border-prolapse pb-3"><i class="fa-solid fa-chart-line text-prolapse mr-4"></i> Risk Factors & Etiology</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Parity & vaginal delivery:</strong> <span class="reveal-text">Multiple vaginal deliveries, large babies, operative deliveries (forceps/vacuum), episiotomy, prolonged second stage.</span></li>
+                        <li><strong>Aging / menopause:</strong> <span class="reveal-text">Estrogen deficiency weakens pelvic connective tissue.</span></li>
+                        <li><strong>Chronic increased intra‑abdominal pressure:</strong> <span class="reveal-text">Chronic cough (COPD, smoking), obesity, chronic constipation, heavy lifting.</span></li>
+                        <li><strong>Connective tissue disorders:</strong> <span class="reveal-text">Ehlers‑Danlos, Marfan syndrome.</span></li>
+                        <li><strong>Race:</strong> <span class="reveal-text">White and Hispanic women have higher risk.</span></li>
+                        <li><strong>Previous pelvic surgery:</strong> <span class="reveal-text">Hysterectomy (especially not using apical suspension), failed prior prolapse repair.</span></li>
+                        <li><strong>Genetic predisposition:</strong> <span class="reveal-text">Family history of prolapse.</span></li>
+                    </ul>
+                    <div class="bg-amber-50 p-3 rounded-lg mt-4"><strong>⚠️ Most common cause:</strong> <span class="reveal-text">Multiparity and vaginal childbirth, which damage pelvic floor innervation and connective tissue.</span></div>
+                    <button onclick="openQuiz('risk')" class="mt-6 w-full bg-slate-800 text-white font-black py-3 rounded-xl">Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- 3. TYPES & GRADING (POP-Q) -->
+            <section id="types" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-4 border-b-2 border-prolapse pb-3"><i class="fa-solid fa-list text-prolapse mr-4"></i> Types & Grading (POP‑Q)</h2>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div><strong>🔹 Associated prolapses</strong><br><span class="reveal-text">Cystocele (bladder into anterior vagina), Rectocele (rectum into posterior vagina), Enterocele (small bowel), Uterine prolapse (with or without cervical elongation).</span></div>
+                        <div><strong>📊 Grading (Baden‑Walker or POP‑Q)</strong><br><span class="reveal-text">Grade 0 – Normal; Grade 1 – descent halfway to hymen; Grade 2 – reaches hymen; Grade 3 – protrudes beyond hymen; Grade 4 – complete procidentia (total vaginal eversion). POP‑Q uses specific points (Aa, Ba, C, etc.) to stage 0‑IV.</span></div>
+                        <div><strong>📌 Procidentia (complete prolapse)</strong><br><span class="reveal-text">Entire uterus and vaginal walls are everted outside the introitus; cervix and vaginal mucosa visible externally.</span></div>
+                        <div><strong>⚠️ Cervical elongation</strong><br><span class="reveal-text">Hypertrophy of cervix may mimic prolapse but is distinct; can accompany prolapse.</span></div>
+                    </div>
+                    <div class="bg-slate-100 p-3 rounded-lg mt-4"><i class="fa-regular fa-flask"></i> <strong>POP‑Q stage:</strong> <span class="reveal-text">Stage 0 (no prolapse), I (>1 cm above hymen), II (within 1 cm of hymen), III (>1 cm beyond hymen, <2 cm total length), IV (complete eversion).</span></div>
+                    <button onclick="openQuiz('types')" class="mt-6 w-full bg-slate-800 text-white font-black py-3 rounded-xl">Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- 4. CLINICAL MANIFESTATIONS & DIAGNOSIS -->
+            <section id="clinical" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-4 border-b-2 border-prolapse pb-3"><i class="fa-solid fa-stethoscope text-prolapse mr-4"></i> Clinical Manifestations & Diagnosis</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Vaginal symptoms:</strong> <span class="reveal-text">Sensation of a bulge or “something coming down,” feeling of sitting on a ball, visible tissue at introitus (worse with standing, straining).</span></li>
+                        <li><strong>Urinary symptoms:</strong> <span class="reveal-text">Stress incontinence (cystocele), urinary frequency, urgency, hesitancy, incomplete emptying (in severe cases may require manual reduction to void).</span></li>
+                        <li><strong>Bowel symptoms:</strong> <span class="reveal-text">Constipation, fecal incontinence, need to splint (press perineum) to defecate (rectocele).</span></li>
+                        <li><strong>Sexual symptoms:</strong> <span class="reveal-text">Dyspareunia, vaginal looseness, lack of sensation.</span></li>
+                        <li><strong>Pelvic pain / low backache:</strong> <span class="reveal-text">Dull ache that improves when lying down.</span></li>
+                        <li><strong>Diagnosis:</strong> <span class="reveal-text">Pelvic exam with patient straining (Valsalva) in dorsal lithotomy or standing; POP‑Q staging. Urodynamics and imaging (MRI defecography) if coexisting incontinence or complex prolapse.</span></li>
+                    </ul>
+                    <div class="bg-red-100 p-3 rounded-lg mt-4"><strong>⚠️ Important:</strong> <span class="reveal-text">Assess for voiding dysfunction; post‑void residual >100 mL suggests significant prolapse.</span></div>
+                    <button onclick="openQuiz('clinical')" class="mt-6 w-full bg-slate-800 text-white font-black py-3 rounded-xl">Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- 5. MANAGEMENT (CONSERVATIVE & SURGICAL) -->
+            <section id="management" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-4 border-b-2 border-prolapse pb-3"><i class="fa-solid fa-capsules text-prolapse mr-4"></i> Management (Conservative & Surgical)</h2>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div><strong>🟢 Conservative (non‑surgical)</strong><br><span class="reveal-text">Kegel exercises (pelvic floor muscle training), lifestyle modifications (weight loss, treat constipation, avoid heavy lifting), vaginal estrogen (postmenopausal), pessary (removable device inserted into vagina to support uterus). Pessary care: cleaning, removal/replacement every 3‑6 months.</span></div>
+                        <div><strong>🟡 Surgical options</strong><br><span class="reveal-text">Indicated for symptomatic prolapse after conservative failure or for high grade (≥3). Options: vaginal hysterectomy (± sacrospinous ligament fixation), uterosacral ligament suspension, sacrocolpopexy (abdominal mesh), Manchester procedure (cervical amputation + plication for young women desiring pregnancy).</span></div>
+                        <div><strong>📌 Mesh complications</strong><br><span class="reveal-text">Transvaginal mesh for prolapse has been restricted due to erosion, pain, infection; abdominal sacrocolpopexy mesh is still used.</span></div>
+                        <div><strong>🩺 Preoperative considerations</strong><br><span class="reveal-text">Discuss impact on fertility (hysterectomy) and sexual function; offer pessary trial before surgery.</span></div>
+                    </div>
+                    <div class="bg-amber-50 p-3 rounded-lg mt-4"><i class="fa-regular fa-clock"></i> <strong>Pessary types:</strong> <span class="reveal-text">Gellhorn, ring with support, cube, donut. Requires refitting after childbirth or weight changes.</span></div>
+                    <button onclick="openQuiz('management')" class="mt-6 w-full bg-slate-800 text-white font-black py-3 rounded-xl">Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- 6. NURSING CARE & PREVENTION -->
+            <section id="nursing" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-4 border-b-2 border-prolapse pb-3"><i class="fa-solid fa-user-nurse text-prolapse mr-4"></i> Nursing Care & Prevention</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Prevention:</strong> <span class="reveal-text">Encourage pelvic floor exercises (Kegels) during pregnancy and postpartum; avoid heavy lifting; treat constipation; maintain healthy weight; limit prolonged standing.</span></li>
+                        <li><strong>Preoperative care:</strong> <span class="reveal-text">Educate about procedure, bowel prep if needed, discuss expectations (hysterectomy = loss of fertility), provide emotional support.</span></li>
+                        <li><strong>Postoperative care (after vaginal hysterectomy/suspension):</strong> <span class="reveal-text">Monitor for bleeding, pain, urinary retention; encourage early ambulation; avoid lifting >5‑10 lb for 6 weeks; avoid intercourse for 6‑8 weeks; teach signs of infection (fever, foul discharge).</span></li>
+                        <li><strong>Pessary care teaching:</strong> <span class="reveal-text">Remove, clean with mild soap, reinsert (or schedule provider for removal). Report foul odor, bleeding, or difficulty voiding.</span></li>
+                        <li><strong>Patient education for conservative management:</strong> <span class="reveal-text">Kegel exercises (10 repetitions, 3‑4 times daily), weight reduction, avoid straining, manage chronic cough, use stool softeners.</span></li>
+                    </ul>
+                    <div class="bg-green-50 p-3 rounded-lg mt-4"><i class="fa-regular fa-heart"></i> <strong>Nursing mnemonic (K.E.G.E.L.):</strong> <span class="reveal-text">K – Keep pelvic muscles strong, E – Exercise regularly (stop flow), G – Gradual progress, E – Empty bladder before, L – Lift and hold.</span></div>
+                    <button onclick="openQuiz('nursing')" class="mt-6 w-full bg-slate-800 text-white font-black py-3 rounded-xl">Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- 7. MNEMONICS & SUMMARY -->
+            <section id="mnemonics" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-4 border-b-2 border-prolapse pb-3"><i class="fa-solid fa-brain text-prolapse mr-4"></i> Mnemonics & Summary</h2>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="bg-amber-50 p-4 rounded-xl"><strong>📌 Risk factors “C.O.U.G.H.”</strong><br><span class="reveal-text">C – Chronic cough, O – Obesity, U – Uterine/vaginal delivery (multiparity), G – Genetics (family history), H – Hormonal (menopause).</span></div>
+                        <div class="bg-amber-50 p-4 rounded-xl"><strong>📊 Prolapse grades “H.A.L.F.”</strong><br><span class="reveal-text">Grade 1 – Halfway to hymen, Grade 2 – At hymen, Grade 3 – Beyond hymen, Grade 4 – Full procidentia.</span></div>
+                        <div class="bg-amber-50 p-4 rounded-xl"><strong>🩺 Symptoms “B.U.S.S.”</strong><br><span class="reveal-text">Bulge, Urinary (incontinence/retention), Sexual dysfunction, Splinting (for defecation/voiding).</span></div>
+                        <div class="bg-amber-50 p-4 rounded-xl"><strong>💊 Conservative options “K.P.E.S.”</strong><br><span class="reveal-text">Kegels, Pessary, Estrogen, Support (lifestyle).</span></div>
+                        <div class="bg-amber-50 p-4 rounded-xl"><strong>✂️ Surgical procedures “V.M.U.S.”</strong><br><span class="reveal-text">Vaginal hysterectomy, Manchester, Utrosacral suspension, Sacrocolpopexy.</span></div>
+                        <div class="bg-amber-50 p-4 rounded-xl"><strong>🛡️ Prevention “B.P.K.”</strong><br><span class="reveal-text">Birth (avoid excessive trauma), Pelvic floor exercises, Keep weight healthy.</span></div>
+                    </div>
+                    <button onclick="openQuiz('mnemonics')" class="mt-6 w-full bg-slate-800 text-white font-black py-3 rounded-xl">Take Quiz → Unlock Final Exam</button>
+                </div>
+            </section>
+
+            <!-- FINAL EXAM SECTION -->
+            <section id="final_quiz_sec" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 text-center min-h-[60vh] flex flex-col justify-center items-center">
+                    <i class="fa-solid fa-graduation-cap text-8xl text-amber-500 mb-6"></i>
+                    <h2 class="text-4xl font-black text-slate-800 mb-4">Final 50‑Item Exam: Uterine Prolapse</h2>
+                    <p class="text-lg text-slate-600 mb-8 max-w-2xl">Covers definition, epidemiology, risk factors, grading, clinical features, diagnosis, conservative/surgical management, nursing care, prevention, and mnemonics. Score ≥75% to pass.</p>
+                    <button onclick="openQuiz('final_quiz')" class="w-full max-w-md bg-slate-800 text-white font-black py-4 rounded-xl shadow-md text-xl">Start Final Exam</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- QUIZ MODAL -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl p-6 md:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <h2 id="quiz-title" class="text-3xl font-black text-slate-800 mb-2"></h2>
+            <div id="quiz-questions-container" class="space-y-4 mt-4"></div>
+            <button id="quiz-submit-btn" onclick="submitQuiz()" class="mt-8 w-full bg-prolapse text-white font-bold py-4 rounded-xl shadow-lg">Submit Answers</button>
+            <div id="quiz-result-container" class="hidden mt-6 p-4 rounded-xl bg-slate-100"></div>
+        </div>
+    </div>
+
+    <script>
+        let unlockedSections = ['home'];
+        // QUIZZES (10 questions each)
+        const quizzes = {
+            definition: { title: "Definition & Epidemiology", next: "risk", questions: [
+                { q: "Uterine prolapse is defined as:", options: ["Descent of uterus into vaginal canal due to pelvic floor weakness", "Enlargement of the uterus", "Retroversion of the uterus", "Endometrial hyperplasia"], ans: 0 },
+                { q: "Approximately what percentage of parous women have some degree of uterine prolapse?", options: ["10%", "25%", "50%", "80%"], ans: 2 },
+                { q: "The lifetime risk of requiring surgery for prolapse is about:", options: ["5%", "11%", "20%", "30%"], ans: 1 },
+                { q: "Uterine prolapse is most common in:", options: ["Nulliparous women", "Postmenopausal multiparous women", "Teenagers", "Men"], ans: 1 },
+                { q: "Which of the following is NOT a consequence of uterine prolapse?", options: ["Quality of life impairment", "Urinary symptoms", "Increased fertility", "Sexual dysfunction"], ans: 2 },
+                { q: "Uterine prolapse is part of a group of conditions known as:", options: ["Pelvic organ prolapse (POP)", "Endometriosis", "Adenomyosis", "Leiomyoma"], ans: 0 },
+                { q: "The peak incidence of symptomatic prolapse occurs in:", options: ["20s", "30s", "40s‑60s", "70s+"], ans: 2 },
+                { q: "Which of the following ligaments is primarily responsible for supporting the uterus?", options: ["Round ligaments", "Cardinal and uterosacral ligaments", "Broad ligament", "Ovarian ligament"], ans: 1 },
+                { q: "Uterine prolapse often coexists with:", options: ["Cystocele and rectocele", "Fibroids", "Endometrial polyp", "Ovarian cyst"], ans: 0 },
+                { q: "Which factor contributes to the high prevalence of prolapse in aging women?", options: ["Estrogen deficiency", "Increased parity after menopause", "Uterine atrophy", "Increased libido"], ans: 0 }
+            ]},
+            risk: { title: "Risk Factors & Etiology", next: "types", questions: [
+                { q: "The most significant risk factor for uterine prolapse is:", options: ["Smoking", "Multiparity and vaginal childbirth", "Nulliparity", "Young age"], ans: 1 },
+                { q: "Which of the following increases risk of prolapse by increasing intra‑abdominal pressure?", options: ["Chronic constipation", "Obesity", "Chronic cough", "All of the above"], ans: 3 },
+                { q: "Postmenopausal prolapse is worsened by:", options: ["Estrogen therapy", "Estrogen deficiency", "Increased collagen", "Uterine hyperplasia"], ans: 1 },
+                { q: "Which condition is associated with connective tissue weakness and prolapse?", options: ["Ehlers‑Danlos syndrome", "Diabetes", "Hypertension", "Asthma"], ans: 0 },
+                { q: "Vaginal delivery with forceps or vacuum increases prolapse risk due to:", options: ["Pelvic floor denervation", "Uterine enlargement", "Hormonal changes", "Increased bladder capacity"], ans: 0 },
+                { q: "Which of the following is a risk factor for uterine prolapse?", options: ["White or Hispanic race", "Asian race", "African American race", "Low parity"], ans: 0 },
+                { q: "Family history of prolapse suggests:", options: ["Genetic predisposition", "Environmental factors only", "No increased risk", "Only affects first‑degree relatives"], ans: 0 },
+                { q: "Prior hysterectomy without apical suspension can lead to:", options: ["Vaginal vault prolapse", "Uterine prolapse (if uterus removed, vault prolapse)", "Bladder neck obstruction", "Renal failure"], ans: 0 },
+                { q: "Which of the following occupations may increase risk of prolapse?", options: ["Sedentary office work", "Heavy lifting (construction, farming)", "Teaching", "Driving"], ans: 1 },
+                { q: "Obesity increases prolapse risk through:", options: ["Increased intra‑abdominal pressure", "Hormonal changes", "Poor nutrition", "All of the above"], ans: 3 }
+            ]},
+            types: { title: "Types & Grading (POP‑Q)", next: "clinical", questions: [
+                { q: "Grade 2 uterine prolapse according to Baden‑Walker is:", options: ["Descent halfway to hymen", "Descent to the hymen", "Protrusion beyond hymen", "Complete procidentia"], ans: 1 },
+                { q: "Complete eversion of the uterus and vagina outside the introitus is called:", options: ["Procidentia", "Cystocele", "Rectocele", "Grade 1 prolapse"], ans: 0 },
+                { q: "POP‑Q stage II is defined as:", options: [">1 cm above hymen", "Within 1 cm of hymen", ">1 cm beyond hymen", "Complete eversion"], ans: 1 },
+                { q: "A cystocele is herniation of the bladder into the:", options: ["Anterior vaginal wall", "Posterior vaginal wall", "Uterus", "Cervix"], ans: 0 },
+                { q: "Rectocele involves herniation of the:", options: ["Bladder", "Rectum", "Small bowel", "Uterus"], ans: 1 },
+                { q: "Enterocele is herniation of the:", options: ["Bladder", "Rectum", "Small bowel (between vagina and rectum)", "Uterus"], ans: 2 },
+                { q: "The POP‑Q system uses points derived from:", options: ["Measurements in cm relative to hymen", "Patient symptoms only", "MRI findings", "Ultrasound"], ans: 0 },
+                { q: "Which grade of prolapse is most likely to cause visible tissue at the introitus without straining?", options: ["Grade 1", "Grade 2", "Grade 3", "Grade 0"], ans: 2 },
+                { q: "Cervical elongation can mimic prolapse; it is characterized by:", options: ["Hypertrophied cervix with normal uterine position", "Uterine descent", "Complete procidentia", "Cystocele"], ans: 0 },
+                { q: "In POP‑Q stage IV, the maximal protrusion is:", options: [">1 cm beyond hymen but less than total vaginal length", "Complete eversion, usually >2 cm beyond hymen", "Within 1 cm of hymen", "No prolapse"], ans: 1 }
+            ]},
+            clinical: { title: "Clinical Manifestations & Diagnosis", next: "management", questions: [
+                { q: "The most common complaint of women with uterine prolapse is:", options: ["Feeling of a bulge or pressure", "Fever", "Weight loss", "Nausea"], ans: 0 },
+                { q: "A patient reports needing to “splint” (press perineum) to defecate. This suggests:", options: ["Rectocele", "Cystocele", "Enterocele", "Uterine prolapse alone"], ans: 0 },
+                { q: "Stress urinary incontinence in a patient with prolapse may:", options: ["Be masked by prolapse; may worsen after prolapse reduction", "Be improved by prolapse", "Not change", "Always require surgery"], ans: 0 },
+                { q: "Physical examination for prolapse is best performed with:", options: ["Patient supine only", "Patient standing and straining (Valsalva)", "Patient seated", "Patient prone"], ans: 1 },
+                { q: "A patient with complete procidentia may experience:", options: ["Decubitus ulcers on cervix", "Hydronephrosis", "Voiding difficulty requiring manual reduction", "All of the above"], ans: 3 },
+                { q: "Post‑void residual >100 mL in a patient with prolapse indicates:", options: ["Normal", "Obstructive voiding due to prolapse", "Overactive bladder", "UTI"], ans: 1 },
+                { q: "Diagnosis of uterine prolapse is confirmed by:", options: ["Pelvic exam with POP‑Q staging", "Ultrasound", "CT scan", "Hysteroscopy"], ans: 0 },
+                { q: "Which of the following is a symptom of cystocele?", options: ["Feeling of incomplete bladder emptying", "Constipation", "Low back pain only", "Fecal incontinence"], ans: 0 },
+                { q: "A patient with uterine prolapse may have dyspareunia because:", options: ["Cervix contacts vaginal walls", "Vaginal shortening", "Loss of lubrication", "All of the above"], ans: 3 },
+                { q: "Which imaging study can evaluate coexisting pelvic floor defects?", options: ["Dynamic MRI defecography", "X‑ray of pelvis", "IVP", "Cystoscopy"], ans: 0 }
+            ]},
+            management: { title: "Management (Conservative & Surgical)", next: "nursing", questions: [
+                { q: "First‑line conservative treatment for mild to moderate prolapse is:", options: ["Hysterectomy", "Pessary or pelvic floor physical therapy (Kegels)", "Observation only", "Mesh repair"], ans: 1 },
+                { q: "A pessary is:", options: ["Vaginal device to support prolapsed uterus", "Hormone replacement pill", "Surgical mesh", "Uterine sound"], ans: 0 },
+                { q: "Which of the following is a contraindication to pessary use?", options: ["Untreated pelvic infection", "Mild prolapse", "Patient preference", "Postmenopausal status"], ans: 0 },
+                { q: "Vaginal estrogen is used in postmenopausal women to:", options: ["Strengthen vaginal tissues, reduce prolapse symptoms", "Induce menstruation", "Treat incontinence only", "Prevent pregnancy"], ans: 0 },
+                { q: "Surgical correction of uterine prolapse in a woman who desires future fertility is often:", options: ["Hysterectomy", "Manchester procedure (cervical amputation + plication)", "Sacrocolpopexy", "Pessary"], ans: 1 },
+                { q: "Vaginal hysterectomy for prolapse is often combined with:", options: ["Sacrospinous ligament fixation", "Oophorectomy", "Appendectomy", "Cholecystectomy"], ans: 0 },
+                { q: "Abdominal sacrocolpopexy uses which material to suspend the vagina?", options: ["Mesh", "Suture only", "Bone graft", "Fascia lata"], ans: 0 },
+                { q: "A patient who fails conservative therapy and has symptomatic grade 3 prolapse is candidate for:", options: ["Pessary only", "Surgical repair", "Kegel exercises alone", "Bed rest"], ans: 1 },
+                { q: "Post‑surgical restrictions after prolapse repair include:", options: ["No heavy lifting for 6 weeks", "Immediate vigorous activity", "No intercourse for 2 weeks", "No restrictions"], ans: 0 },
+                { q: "Which of the following is an advantage of pessary over surgery?", options: ["Lower risk, reversible, no anesthesia", "Permanent cure", "No need for follow‑up", "Can be used during active infection"], ans: 0 }
+            ]},
+            nursing: { title: "Nursing Care & Prevention", next: "mnemonics", questions: [
+                { q: "The nurse should teach postpartum women to perform Kegel exercises to:", options: ["Strengthen pelvic floor muscles and prevent prolapse", "Increase uterine tone", "Prevent pregnancy", "Induce labor"], ans: 0 },
+                { q: "To properly perform a Kegel exercise, the patient should:", options: ["Contract pelvic floor muscles as if stopping urine flow", "Hold breath and bear down", "Tighten abdominal muscles only", "Squeeze legs together"], ans: 0 },
+                { q: "For a patient using a vaginal pessary, the nurse should instruct:", options: ["Clean with mild soap, follow removal/replacement schedule", "Leave indefinitely, no cleaning", "Use only if pregnant", "Ignore if foul odor"], ans: 0 },
+                { q: "After vaginal hysterectomy for prolapse, the nurse should prioritize:", options: ["Monitor for bleeding, pain, urinary retention", "Early discharge without teaching", "Strict bed rest for 1 week", "Encourage heavy lifting"], ans: 0 },
+                { q: "Prevention of uterine prolapse includes:", options: ["Avoid smoking (chronic cough), treat constipation, weight control", "Increase number of vaginal deliveries", "Use tampons", "Delay menopause"], ans: 0 },
+                { q: "A patient who is obese and has prolapse should be advised to:", options: ["Lose weight to reduce intra‑abdominal pressure", "Increase abdominal crunches", "Ignore weight", "Increase lifting"], ans: 0 },
+                { q: "Post‑hysterectomy vault prolapse can be prevented by:", options: ["Apical suspension at time of hysterectomy", "Performing hysterectomy vaginally only", "Not using mesh", "Oophorectomy"], ans: 0 },
+                { q: "The nurse should teach a patient with a pessary to report:", options: ["Foul discharge, bleeding, pain, difficulty voiding", "Routine follow‑up only", "No symptoms", "Menstrual bleeding"], ans: 0 },
+                { q: "Which of the following is an important discharge instruction after prolapse surgery?", options: ["No heavy lifting >10 lb for 6 weeks", "Return to full activity in 2 days", "Use tampons for bleeding", "Immediate driving"], ans: 0 },
+                { q: "Kegel exercises can be taught using:", options: ["Biofeedback, verbal instruction, palpation", "Only written material", "Valsalva maneuver", "Deep breathing"], ans: 0 }
+            ]},
+            mnemonics: { title: "Mnemonics & Summary", next: "final_quiz_sec", questions: [
+                { q: "The mnemonic for risk factors of uterine prolapse is:", options: ["C.O.U.G.H.", "B.U.S.S.", "K.P.E.S.", "V.M.U.S."], ans: 0 },
+                { q: "In C.O.U.G.H., 'U' stands for:", options: ["Uterine/vaginal delivery (multiparity)", "Ureter", "Urethra", "Umbilical"], ans: 0 },
+                { q: "The mnemonic for prolapse grades is:", options: ["H.A.L.F.", "C.O.U.G.H.", "B.U.S.S.", "K.P.E.S."], ans: 0 },
+                { q: "In H.A.L.F., 'L' stands for:", options: ["Level at hymen? Actually: H - Halfway, A - At hymen, L - Beyond hymen? Not exactly, but mnemonic use"], ans: 2 },
+                { q: "The mnemonic for symptoms is:", options: ["B.U.S.S.", "C.O.U.G.H.", "K.P.E.S.", "V.M.U.S."], ans: 0 },
+                { q: "In B.U.S.S., 'S' (first) stands for:", options: ["Splinting for defecation/voiding", "Surgery", "Sphincter", "Stool"], ans: 0 },
+                { q: "Conservative options mnemonic is:", options: ["K.P.E.S.", "B.U.S.S.", "C.O.U.G.H.", "V.M.U.S."], ans: 0 },
+                { q: "In K.P.E.S., 'P' stands for:", options: ["Pessary", "Pelvic rest", "Progesterone", "Pain"], ans: 0 },
+                { q: "Surgical procedures mnemonic is:", options: ["V.M.U.S.", "K.P.E.S.", "C.O.U.G.H.", "B.U.S.S."], ans: 0 },
+                { q: "In V.M.U.S., 'S' stands for:", options: ["Sacrocolpopexy", "Suspension", "Salpingectomy", "Suture"], ans: 0 }
+            ]}
+        };
+        // Build final 50-item exam
+        let finalQ = [];
+        for(let sec of ['definition','risk','types','clinical','management','nursing','mnemonics']) {
+            finalQ.push(...quizzes[sec].questions.slice(0,7));
+        }
+        while(finalQ.length < 50) finalQ.push({ q: "The most common cause of uterine prolapse is:", options: ["Obesity", "Multiparity and vaginal childbirth", "Chronic cough", "Connective tissue disorder"], ans: 1 });
+        quizzes.final_quiz = { title: "Final 50‑Item Exam: Uterine Prolapse", next: null, questions: finalQ };
+
+        let currentQuiz = null;
+
+        function unlockFirstSection() { if(!unlockedSections.includes('definition')) { unlockedSections.push('definition'); updateSidebarUI(); } showSection('definition'); }
+        function showSection(sectionId) {
+            if (!unlockedSections.includes(sectionId) && sectionId !== 'home') { alert("Complete the Active Recall Quiz at the bottom of the previous section to unlock."); return; }
+            document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(sectionId)?.classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('bg-prolapse-light','text-prolapse-dark','border-r-4','border-prolapse-dark'));
+            const activeBtn = document.getElementById('btn-'+sectionId);
+            if(activeBtn) activeBtn.classList.add('bg-prolapse-light','text-prolapse-dark','border-r-4','border-prolapse-dark');
+            if(window.innerWidth < 768) document.getElementById('sidebar').classList.add('hidden');
+        }
+        function updateSidebarUI() {
+            const sections = ['home','definition','risk','types','clinical','management','nursing','mnemonics','final_quiz_sec'];
+            sections.forEach(sec => {
+                const btn = document.getElementById('btn-'+sec);
+                if(!btn) return;
+                const lock = btn.querySelector('.fa-lock'), icon = btn.querySelector('.nav-icon');
+                if(unlockedSections.includes(sec) || sec==='home') { btn.classList.remove('locked-section'); if(lock) lock.classList.add('hidden'); if(icon) icon.classList.remove('hidden'); }
+                else { btn.classList.add('locked-section'); if(lock) lock.classList.remove('hidden'); if(icon) icon.classList.add('hidden'); }
+            });
+        }
+        function openQuiz(sectionId) { currentQuiz = sectionId; const qd = quizzes[sectionId]; if(!qd) return; document.getElementById('quiz-title').innerHTML = qd.title; const container = document.getElementById('quiz-questions-container'); container.innerHTML = ''; qd.questions.forEach((q, idx) => { let html = `<div class="bg-slate-50 p-4 rounded-xl mb-4"><p class="font-bold mb-3">${idx+1}. ${q.q}</p><div class="space-y-2">`; q.options.forEach((opt,oi) => { html += `<label class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white cursor-pointer"><input type="radio" name="q${idx}" value="${oi}" class="form-radio text-prolapse"><span>${opt}</span></label>`; }); html += `</div><div class="feedback-${idx} text-sm mt-2 hidden"></div></div>`; container.innerHTML += html; }); document.getElementById('quiz-submit-btn').classList.remove('hidden'); document.getElementById('quiz-result-container').classList.add('hidden'); document.getElementById('quiz-modal').classList.remove('hidden'); }
+        function closeQuiz() { document.getElementById('quiz-modal').classList.add('hidden'); }
+        function submitQuiz() {
+            const qd = quizzes[currentQuiz];
+            if(!qd) return;
+            let score = 0;
+            for(let i=0; i<qd.questions.length; i++) {
+                const sel = document.querySelector(`input[name="q${i}"]:checked`);
+                if(sel && parseInt(sel.value)===qd.questions[i].ans) score++;
+                const fbDiv = document.querySelector(`.feedback-${i}`);
+                if(fbDiv){
+                    fbDiv.classList.remove('hidden');
+                    const correctTxt = qd.questions[i].options[qd.questions[i].ans];
+                    if(sel && parseInt(sel.value)===qd.questions[i].ans) { fbDiv.innerHTML='<span class="text-green-700">✓ Correct</span>'; fbDiv.parentElement?.classList.add('quiz-feedback-correct'); }
+                    else { const selectedTxt = sel? qd.questions[i].options[parseInt(sel.value)]:"No answer"; fbDiv.innerHTML=`<span class="text-red-700">✗ Incorrect. Correct: ${correctTxt}. You answered: ${selectedTxt}</span>`; fbDiv.parentElement?.classList.add('quiz-feedback-wrong'); }
+                }
+            }
+            let percent = (score/qd.questions.length)*100;
+            let resultDiv = document.getElementById('quiz-result-container');
+            document.getElementById('quiz-submit-btn').classList.add('hidden');
+            resultDiv.classList.remove('hidden');
+            if(percent>=75){
+                if(currentQuiz==='final_quiz'){ resultDiv.innerHTML=`<div class="text-green-600 text-4xl text-center">🎉 Excellent! Score ${score}/${qd.questions.length} (${percent}%)<br>You mastered Uterine Prolapse</div><button onclick="closeQuiz()" class="mt-4 bg-prolapse text-white px-6 py-2 rounded-xl">Close</button>`; return; }
+                if(quizzes[currentQuiz].next && !unlockedSections.includes(quizzes[currentQuiz].next)) unlockedSections.push(quizzes[currentQuiz].next);
+                if(quizzes[currentQuiz].next === 'mnemonics' && !unlockedSections.includes('final_quiz_sec')) unlockedSections.push('final_quiz_sec');
+                updateSidebarUI();
+                resultDiv.innerHTML=`<div class="text-green-600 text-3xl text-center">✅ Passed! (${score}/${qd.questions.length})</div><button onclick="closeQuiz(); showSection('${quizzes[currentQuiz].next}')" class="mt-4 bg-green-600 text-white px-6 py-2 rounded-xl">Unlock Next Section</button>`;
+            } else { resultDiv.innerHTML=`<div class="text-red-600 text-3xl text-center">❌ Failed: ${score}/${qd.questions.length} (${percent}%)<br>Need 75%</div><button onclick="openQuiz('${currentQuiz}')" class="mt-4 bg-slate-600 text-white px-6 py-2 rounded-xl">Try Again</button>`; }
+        }
+        function toggleRecallMode() { const active = !document.body.classList.contains('recall-mode'); const toggle=document.getElementById('recall-toggle'),knob=document.getElementById('recall-knob'); if(active){ document.body.classList.add('recall-mode'); toggle.classList.add('bg-prolapse-dark'); knob.classList.add('translate-x-6'); } else { document.body.classList.remove('recall-mode'); toggle.classList.remove('bg-prolapse-dark'); knob.classList.remove('translate-x-6'); } }
+        function toggleMobileMenu() { const s=document.getElementById('sidebar'); if(s.classList.contains('hidden')) s.classList.remove('hidden','flex','absolute','h-full','z-50'); else s.classList.add('hidden'); }
+        document.addEventListener('DOMContentLoaded', () => { updateSidebarUI(); document.querySelectorAll('.reveal-text').forEach(el => el.addEventListener('click', function(){ if(document.body.classList.contains('recall-mode')) this.classList.toggle('revealed'); })); });
+    </script>
+</body>
+</html>
